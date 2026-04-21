@@ -7,9 +7,6 @@ local paste_from_system_clipboard = require("plugins.tree.utils.paste_from_syste
 
 local map = vim.keymap.set
 
-map("n", ";", ":", { desc = "CMD enter command mode" })
-map("i", "jk", "<ESC>")
-
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
 -- Delete unused keymaps --
@@ -42,7 +39,6 @@ map("n", "<A-l>", ":wincmd l<CR>", opts)
 -- shared keys --
 
 map("n", ";", ":")
-map("i", "jj", "<ESC>")
 
 opts.desc = "Get relative file path"
 map(
