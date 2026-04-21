@@ -265,12 +265,24 @@ map("n", "<leader>y", copy_path_to_system_clipboard, opts)
 
 map("n", "<leader>p", paste_from_system_clipboard, opts)
 
--- TSTools --
+-- vtsls source actions --
+
+local function ts_action(kind)
+  return function()
+    vim.lsp.buf.code_action({
+      context = { only = { kind }, diagnostics = {} },
+      apply = true,
+    })
+  end
+end
 
 opts.desc = "Add missing imports"
-map("n", "<leader>ia", ":TSToolsAddMissingImports<CR>", opts)
+map("n", "<leader>ia", ts_action("source.addMissingImports.ts"), opts)
 
 opts.desc = "Remove unused imports"
-map("n", "<leader>ir", ":TSToolsRemoveUnusedImports<CR>", opts)
+map("n", "<leader>ir", ts_action("source.removeUnused.ts"), opts)
+
+opts.desc = "Organize imports"
+map("n", "<leader>io", ts_action("source.organizeImports"), opts)
 
 --===== plugins end =====--
