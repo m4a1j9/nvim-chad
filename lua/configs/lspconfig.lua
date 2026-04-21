@@ -1,7 +1,7 @@
 require("nvchad.configs.lspconfig").defaults()
 
 local servers = {
-  "ts_ls",
+  "vtsls",
   "html",
   "cssls",
   "css_variables",

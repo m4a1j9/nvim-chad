@@ -7,7 +7,7 @@ return {
       ensure_installed = {
         -- LSPs
         "lua-language-server",
-        "typescript-language-server",
+        "vtsls",
         "eslint-lsp",
         "html-lsp",
         "css-lsp",
