@@ -265,6 +265,29 @@ map("n", "<leader>y", copy_path_to_system_clipboard, opts)
 
 map("n", "<leader>p", paste_from_system_clipboard, opts)
 
+-- LSP (buffer-local) --
+
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local bufopts = function(desc)
+      return { buffer = args.buf, noremap = true, silent = true, desc = desc }
+    end
+
+    map("n", "gr", "<cmd>Telescope lsp_references<CR>", bufopts("LSP references"))
+    map("n", "gi", "<cmd>Telescope lsp_implementations<CR>", bufopts("LSP implementations"))
+    map("n", "gy", "<cmd>Telescope lsp_type_definitions<CR>", bufopts("LSP type definitions"))
+    map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", bufopts("Document symbols"))
+    map("n", "<leader>ws", "<cmd>Telescope lsp_dynamic_workspace_symbols<CR>", bufopts("Workspace symbols"))
+
+    map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, bufopts("Code action"))
+    map("n", "<leader>k", vim.lsp.buf.signature_help, bufopts("Signature help"))
+
+    map("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, bufopts("Prev diagnostic"))
+    map("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, bufopts("Next diagnostic"))
+    map("n", "<leader>e", vim.diagnostic.open_float, bufopts("Line diagnostics"))
+  end,
+})
+
 -- vtsls source actions --
 
 local function ts_action(kind)
