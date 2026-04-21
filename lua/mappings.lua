@@ -1,8 +1,4 @@
-require "nvchad.mappings"
-
-vim.keymap.del("n", "<leader>pt")
-vim.keymap.del("n", "<leader>ch")
-vim.keymap.del("n", "<leader>cm")
+require "mappings-chad"
 
 local copy_path_to_system_clipboard = require("plugins.tree.utils.copy_path_to_system_clipboard")
 local paste_from_system_clipboard = require("plugins.tree.utils.paste_from_system_clipboard")
