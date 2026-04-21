@@ -1,7 +1,7 @@
 -- Projec wide replace --
 return {
   "nvim-pack/nvim-spectre",
-  lazy = false,
+  event = "VeryLazy",
   dependencies = {
     "nvim-lua/plenary.nvim",
   },

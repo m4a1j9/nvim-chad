@@ -1,6 +1,6 @@
 return {
 	"NeogitOrg/neogit",
-	lazy = false,
+  event = "VeryLazy",
 	dependencies = {
 		"nvim-lua/plenary.nvim", -- required
 		"sindrets/diffview.nvim", -- optional - Diff integration
