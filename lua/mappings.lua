@@ -72,14 +72,6 @@ map("n", "<leader>sm", function()
   vim.cmd("bd!")
 end, opts)
 
--- Search highlighted --
-
-opts.desc = "Search for highlighted text in current buffer"
-map("v", "/s", 'y/<C-R>"<CR>', opts)
-
-opts.desc = "Show off search highlight"
-map("n", "<leader>nh", ":nohlsearch<CR>", opts)
-
 -- mass replace shortcut
 
 map("v", "/rr", 'y:%s/<C-R>"//g<Left><Left>', { noremap = true, desc = "Mass replace" })
@@ -152,7 +144,7 @@ opts.desc = "Find buffer"
 map("n", "<leader>fb", builtin.buffers, opts)
 
 opts.desc = "Find tags"
-map("n", "<leader>fh", builtin.help_tags, opts)
+map("n", "<leader>ft", builtin.help_tags, opts)
 
 opts.desc = "Recent files"
 map("n", "<leader>fo", builtin.oldfiles, opts)
@@ -292,7 +284,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     map("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, bufopts("Prev diagnostic"))
     map("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, bufopts("Next diagnostic"))
-    map("n", "<leader>e", vim.diagnostic.open_float, bufopts("Line diagnostics"))
+    map("n", "<leader>d", vim.diagnostic.open_float, bufopts("Line diagnostics"))
+    map("n", "<leader>D", "<cmd>Telescope diagnostics<CR>", bufopts("All diagnostics"))
   end,
 })
 
