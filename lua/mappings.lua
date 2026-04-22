@@ -261,6 +261,18 @@ map("n", "<leader>y", copy_path_to_system_clipboard, opts)
 
 map("n", "<leader>p", paste_from_system_clipboard, opts)
 
+-- LSP --
+
+opts.desc = "Restart LSP server"
+map("n", "<leader>rs", function()
+  local bufnr = vim.api.nvim_get_current_buf()
+  local clients = vim.lsp.get_clients({ bufnr = bufnr })
+  for _, client in ipairs(clients) do
+    client.stop(client, true)
+  end
+  vim.cmd("edit")
+end, opts)
+
 -- LSP (buffer-local) --
 
 vim.api.nvim_create_autocmd("LspAttach", {
