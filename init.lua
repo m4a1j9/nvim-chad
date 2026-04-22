@@ -44,7 +44,7 @@ end)
 vim.api.nvim_create_autocmd("InsertEnter", {
   pattern = "*",
   callback = function(args)
-    if vim.api.nvim_buf_line_count(args.buf) > 100 then
+    if vim.api.nvim_buf_line_count(args.buf) > 50 then
       vim.treesitter.stop(args.buf)
     end
   end,
@@ -53,7 +53,7 @@ vim.api.nvim_create_autocmd("InsertEnter", {
 vim.api.nvim_create_autocmd("InsertLeave", {
   pattern = "*",
   callback = function(args)
-    if vim.api.nvim_buf_line_count(args.buf) > 100 then
+    if vim.api.nvim_buf_line_count(args.buf) > 50 then
       pcall(vim.treesitter.start, args.buf)
     end
   end,
