@@ -31,7 +31,7 @@ require("lazy").setup({
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
-vim.cmd("colorscheme tokyonight")
+vim.cmd "colorscheme tokyonight"
 
 require "options"
 require "autocmds"
@@ -40,6 +40,24 @@ vim.schedule(function()
   require "mappings"
 end)
 
+-- Disabling treesitter during insert mode
+vim.api.nvim_create_autocmd("InsertEnter", {
+  pattern = "*",
+  callback = function(args)
+    if vim.api.nvim_buf_line_count(args.buf) > 100 then
+      vim.treesitter.stop(args.buf)
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd("InsertLeave", {
+  pattern = "*",
+  callback = function(args)
+    if vim.api.nvim_buf_line_count(args.buf) > 100 then
+      pcall(vim.treesitter.start, args.buf)
+    end
+  end,
+})
 
 -- Номера строк
 vim.opt.number = true
