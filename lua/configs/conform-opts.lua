@@ -1,16 +1,16 @@
 local options = {
   formatters_by_ft = {
     lua = { "stylua" },
-    javascript = { "prettier" },
-    javascriptreact = { "prettier" },
-    typescript = { "prettier" },
-    typescriptreact = { "prettier" },
-    css = { "prettier" },
-    html = { "prettier" },
-    json = { "prettier" },
-    jsonc = { "prettier" },
-    yaml = { "prettier" },
-    markdown = { "prettier" },
+    javascript = { "prettierd" },
+    javascriptreact = { "prettierd" },
+    typescript = { "prettierd" },
+    typescriptreact = { "prettierd" },
+    css = { "prettierd" },
+    html = { "prettierd" },
+    json = { "prettierd" },
+    jsonc = { "prettierd" },
+    yaml = { "prettierd" },
+    markdown = { "prettierd" },
   },
 
   -- format_on_save = {

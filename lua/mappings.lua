@@ -1,7 +1,7 @@
 require "mappings-chad"
 
-local copy_path_to_system_clipboard = require("plugins.tree.utils.copy_path_to_system_clipboard")
-local paste_from_system_clipboard = require("plugins.tree.utils.paste_from_system_clipboard")
+local copy_path_to_system_clipboard = require "plugins.tree.utils.copy_path_to_system_clipboard"
+local paste_from_system_clipboard = require "plugins.tree.utils.paste_from_system_clipboard"
 
 -- add yours here
 
@@ -50,12 +50,12 @@ map(
 
 opts.desc = "Edit macro"
 map("n", "<leader>em", function()
-  local register = vim.fn.input("Input the register to edit: ")
+  local register = vim.fn.input "Input the register to edit: "
   if register == "" then
     return
   end
   -- open a new buffer
-  vim.cmd("new")
+  vim.cmd "new"
   -- put a entered register
   vim.cmd("put " .. register)
   -- sen a simple action after that
@@ -64,24 +64,19 @@ end, opts)
 
 opts.desc = "Save macro"
 map("n", "<leader>sm", function()
-  local register = vim.fn.input("Input the register to save: ")
+  local register = vim.fn.input "Input the register to save: "
   if register == "" then
     return
   end
   vim.api.nvim_feedkeys('"' .. register .. "yy", "n", false)
-  vim.cmd("bd!")
+  vim.cmd "bd!"
 end, opts)
 
 -- mass replace shortcut
 
 map("v", "/rr", 'y:%s/<C-R>"//g<Left><Left>', { noremap = true, desc = "Mass replace" })
 map("v", "/rc", 'y:%s/<C-R>"//gc<Left><Left><Left>', { noremap = true, desc = "Mass replace with asking" })
-map(
-  "v",
-  "/ri",
-  'y:%s/<C-R>"//gi<Left><Left><Left>',
-  { noremap = true, desc = "Mass replace with case sentetive" }
-)
+map("v", "/ri", 'y:%s/<C-R>"//gi<Left><Left><Left>', { noremap = true, desc = "Mass replace with case sentetive" })
 map(
   "v",
   "/ra",
@@ -129,7 +124,7 @@ map("n", "<leader>fs", "<cmd>Telescope dir find_files<CR>", opts)
 
 -- Telescope --
 
-local builtin = require("telescope.builtin")
+local builtin = require "telescope.builtin"
 
 opts.desc = "Find files"
 map("n", "<leader>ff", builtin.find_files, opts)
@@ -153,7 +148,7 @@ opts.desc = "Global search highlighted"
 map("v", "/fs", 'y:Telescope live_grep<CR><C-R>"', opts)
 
 opts.desc = "Open files git history"
-map("n", "<leader>fh", '<cmd>Telescope git_file_history<CR>', opts)
+map("n", "<leader>fh", "<cmd>Telescope git_file_history<CR>", opts)
 
 -- Neogit --
 
@@ -167,23 +162,23 @@ map("n", "<A-CR>", "<CR>")
 
 -- Gitsigns --
 
-local gitsigns = require("gitsigns")
+local gitsigns = require "gitsigns"
 
 opts.desc = "Next hunk"
 map("n", "]c", function()
   if vim.wo.diff then
-    vim.cmd.normal({ "]c", bang = true })
+    vim.cmd.normal { "]c", bang = true }
   else
-    gitsigns.nav_hunk("next")
+    gitsigns.nav_hunk "next"
   end
 end)
 
 opts.desc = "Prev hunk"
 map("n", "[c", function()
   if vim.wo.diff then
-    vim.cmd.normal({ "[c", bang = true })
+    vim.cmd.normal { "[c", bang = true }
   else
-    gitsigns.nav_hunk("prev")
+    gitsigns.nav_hunk "prev"
   end
 end)
 
@@ -195,12 +190,12 @@ map("n", "<leader>hr", gitsigns.reset_hunk, opts)
 
 opts.desc = "Stage hunk v"
 map("v", "<leader>hs", function()
-  gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
+  gitsigns.stage_hunk { vim.fn.line ".", vim.fn.line "v" }
 end, opts)
 
 opts.desc = "Reset hunk v"
 map("v", "<leader>hr", function()
-  gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
+  gitsigns.reset_hunk { vim.fn.line ".", vim.fn.line "v" }
 end, opts)
 
 opts.desc = "Stage buffer"
@@ -217,7 +212,7 @@ map("n", "<leader>hp", gitsigns.preview_hunk, opts)
 
 opts.desc = "Blame line"
 map("n", "<leader>hb", function()
-  gitsigns.blame_line({ full = true })
+  gitsigns.blame_line { full = true }
 end, opts)
 
 opts.desc = "Toggle current line blame"
@@ -228,7 +223,7 @@ map("n", "<leader>hd", gitsigns.diffthis, opts)
 
 opts.desc = "Diffthis ~"
 map("n", "<leader>hD", function()
-  gitsigns.diffthis("~")
+  gitsigns.diffthis "~"
 end, opts)
 
 opts.desc = "toggle deleted"
@@ -239,11 +234,11 @@ map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", opts)
 
 -- Project tree (nvim-tree)--
 
-local nvimTreeApi = require("nvim-tree.api")
+local nvimTreeApi = require "nvim-tree.api"
 
 opts.desc = "Tree reveal"
 map("n", "<A-1>", function()
-  nvimTreeApi.tree.find_file({ open = true, focus = true })
+  nvimTreeApi.tree.find_file { open = true, focus = true }
 end, opts)
 
 opts.desc = "Tree toggle"
@@ -258,11 +253,11 @@ map("n", "<leader>p", paste_from_system_clipboard, opts)
 opts.desc = "Restart LSP server"
 map("n", "<leader>rs", function()
   local bufnr = vim.api.nvim_get_current_buf()
-  local clients = vim.lsp.get_clients({ bufnr = bufnr })
+  local clients = vim.lsp.get_clients { bufnr = bufnr }
   for _, client in ipairs(clients) do
     client.stop(client, true)
   end
-  vim.cmd("edit")
+  vim.cmd "edit"
 end, opts)
 
 -- LSP (buffer-local) --
@@ -273,19 +268,26 @@ vim.api.nvim_create_autocmd("LspAttach", {
       return { buffer = args.buf, noremap = true, silent = true, desc = desc }
     end
 
-    map("n", "gr", "<cmd>Telescope lsp_references<CR>", bufopts("LSP references"))
-    map("n", "gi", "<cmd>Telescope lsp_implementations<CR>", bufopts("LSP implementations"))
-    map("n", "gy", "<cmd>Telescope lsp_type_definitions<CR>", bufopts("LSP type definitions"))
-    map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", bufopts("Document symbols"))
-    map("n", "<leader>ws", "<cmd>Telescope lsp_dynamic_workspace_symbols<CR>", bufopts("Workspace symbols"))
+    map("n", "gr", "<cmd>Telescope lsp_references<CR>", bufopts "LSP references")
+    map("n", "gi", "<cmd>Telescope lsp_implementations<CR>", bufopts "LSP implementations")
+    map("n", "gy", "<cmd>Telescope lsp_type_definitions<CR>", bufopts "LSP type definitions")
+    map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", bufopts "Document symbols")
+    map("n", "<leader>ws", "<cmd>Telescope lsp_dynamic_workspace_symbols<CR>", bufopts "Workspace symbols")
 
-    map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, bufopts("Code action"))
-    map("n", "<leader>k", vim.lsp.buf.signature_help, bufopts("Signature help"))
+    map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, bufopts "Code action")
+    map("n", "<leader>k", vim.lsp.buf.signature_help, bufopts "Signature help")
 
-    map("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, bufopts("Prev diagnostic"))
-    map("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, bufopts("Next diagnostic"))
-    map("n", "<leader>d", vim.diagnostic.open_float, bufopts("Line diagnostics"))
-    map("n", "<leader>D", "<cmd>Telescope diagnostics<CR>", bufopts("All diagnostics"))
+    vim.keymap.del("n", "<leader>ra", { buffer = args.buf })
+    map("n", "<leader>rn", require "nvchad.lsp.renamer", bufopts "LSP NvRenamer")
+
+    map("n", "[d", function()
+      vim.diagnostic.jump { count = -1, float = true }
+    end, bufopts "Prev diagnostic")
+    map("n", "]d", function()
+      vim.diagnostic.jump { count = 1, float = true }
+    end, bufopts "Next diagnostic")
+    map("n", "<leader>d", vim.diagnostic.open_float, bufopts "Line diagnostics")
+    map("n", "<leader>D", "<cmd>Telescope diagnostics<CR>", bufopts "All diagnostics")
   end,
 })
 
@@ -293,20 +295,20 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 local function ts_action(kind)
   return function()
-    vim.lsp.buf.code_action({
+    vim.lsp.buf.code_action {
       context = { only = { kind }, diagnostics = {} },
       apply = true,
-    })
+    }
   end
 end
 
 opts.desc = "Add missing imports"
-map("n", "<leader>ia", ts_action("source.addMissingImports.ts"), opts)
+map("n", "<leader>ia", ts_action "source.addMissingImports.ts", opts)
 
 opts.desc = "Remove unused imports"
-map("n", "<leader>ir", ts_action("source.removeUnused.ts"), opts)
+map("n", "<leader>ir", ts_action "source.removeUnused.ts", opts)
 
 opts.desc = "Organize imports"
-map("n", "<leader>io", ts_action("source.organizeImports"), opts)
+map("n", "<leader>io", ts_action "source.organizeImports", opts)
 
 --===== plugins end =====--

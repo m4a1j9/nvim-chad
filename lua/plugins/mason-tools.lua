@@ -13,7 +13,7 @@ return {
         "css-lsp",
         -- Formatters
         "stylua",
-        "prettier",
+        "prettierd",
       },
       auto_update = false,
       run_on_start = true,
