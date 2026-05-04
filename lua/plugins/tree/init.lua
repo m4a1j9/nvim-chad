@@ -7,5 +7,8 @@ return {
     update_focused_file = {
       enable = false,
     },
+    sort = {
+      sorter = "case_sensitive",
+    },
   },
 }

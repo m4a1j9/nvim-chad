@@ -1,16 +1,22 @@
 local options = {
   formatters_by_ft = {
     lua = { "stylua" },
-    javascript = { "prettierd" },
-    javascriptreact = { "prettierd" },
-    typescript = { "prettierd" },
-    typescriptreact = { "prettierd" },
+    javascript = { "eslint_d", "prettierd" },
+    javascriptreact = { "eslint_d", "prettierd" },
+    typescript = { "eslint_d", "prettierd" },
+    typescriptreact = { "eslint_d", "prettierd" },
     css = { "prettierd" },
     html = { "prettierd" },
     json = { "prettierd" },
     jsonc = { "prettierd" },
     yaml = { "prettierd" },
     markdown = { "prettierd" },
+  },
+
+  formatters = {
+    eslint_d = {
+      prepend_args = { "--cache", "--cache-location", vim.fn.stdpath "cache" .. "/eslint_d" },
+    },
   },
 
   -- format_on_save = {

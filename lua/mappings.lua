@@ -270,6 +270,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     map("n", "gr", "<cmd>Telescope lsp_references<CR>", bufopts "LSP references")
     map("n", "gi", "<cmd>Telescope lsp_implementations<CR>", bufopts "LSP implementations")
+    map("n", "gd", "<cmd>Telescope lsp_definitions<CR>", bufopts "LSP definitions")
     map("n", "gy", "<cmd>Telescope lsp_type_definitions<CR>", bufopts "LSP type definitions")
     map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", bufopts "Document symbols")
     map("n", "<leader>ws", "<cmd>Telescope lsp_dynamic_workspace_symbols<CR>", bufopts "Workspace symbols")
@@ -291,24 +292,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- vtsls source actions --
-
-local function ts_action(kind)
-  return function()
-    vim.lsp.buf.code_action {
-      context = { only = { kind }, diagnostics = {} },
-      apply = true,
-    }
-  end
-end
+-- typescript-tools source actions --
 
 opts.desc = "Add missing imports"
-map("n", "<leader>ia", ts_action "source.addMissingImports.ts", opts)
+map("n", "<leader>ia", "<cmd>TSToolsAddMissingImports<CR>", opts)
 
 opts.desc = "Remove unused imports"
-map("n", "<leader>ir", ts_action "source.removeUnused.ts", opts)
+map("n", "<leader>ir", "<cmd>TSToolsRemoveUnusedImports<CR>", opts)
 
 opts.desc = "Organize imports"
-map("n", "<leader>io", ts_action "source.organizeImports", opts)
+map("n", "<leader>io", "<cmd>TSToolsOrganizeImports<CR>", opts)
 
 --===== plugins end =====--

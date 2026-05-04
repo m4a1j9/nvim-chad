@@ -7,13 +7,12 @@ return {
       ensure_installed = {
         -- LSPs
         "lua-language-server",
-        "vtsls",
-        "eslint-lsp",
         "html-lsp",
         "css-lsp",
-        -- Formatters
+        -- Formatters / Linters
         "stylua",
         "prettierd",
+        "eslint_d",
       },
       auto_update = false,
       run_on_start = true,
