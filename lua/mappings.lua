@@ -90,6 +90,9 @@ map(
 opts.desc = "Exit terminal mode"
 map("t", "<Esc>", "<C-\\><C-n>", opts)
 
+opts.desc = "Restart nvim"
+map("n", "<leader>rr", "<cmd>restart<CR>", opts)
+
 --===== native end =====--
 
 --===== plugins =====--
@@ -251,14 +254,7 @@ map("n", "<leader>p", paste_from_system_clipboard, opts)
 -- LSP --
 
 opts.desc = "Restart LSP server"
-map("n", "<leader>rs", function()
-  local bufnr = vim.api.nvim_get_current_buf()
-  local clients = vim.lsp.get_clients { bufnr = bufnr }
-  for _, client in ipairs(clients) do
-    client.stop(client, true)
-  end
-  vim.cmd "edit"
-end, opts)
+map("n", "<leader>rs", '<cmd>lsp restart<CR>', opts)
 
 -- LSP (buffer-local) --
 
